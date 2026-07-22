@@ -1,5 +1,5 @@
 defmodule Shannon.Decode do
-  def repetition(values, n) do
+  def repetition(values, n \\ 3) do
     values
     |> Enum.chunk_every(n)
     |> Enum.map(fn chunk ->
