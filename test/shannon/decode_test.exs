@@ -11,5 +11,23 @@ defmodule Shannon.DecodeTest do
 
       assert m == r
     end
+
+    test "decodes to a single digit as expected" do
+      codes = [
+        %{input: [0, 0, 0], expected: [0]},
+        %{input: [0, 0, 1], expected: [0]},
+        %{input: [0, 1, 0], expected: [0]},
+        %{input: [1, 0, 0], expected: [0]},
+        %{input: [0, 1, 1], expected: [1]},
+        %{input: [1, 0, 1], expected: [1]},
+        %{input: [1, 1, 0], expected: [1]},
+        %{input: [1, 1, 1], expected: [1]}
+      ]
+
+      for %{input: m, expected: r} <- codes do
+        d = Decode.repetition(m)
+        assert d == r
+      end
+    end
   end
 end
