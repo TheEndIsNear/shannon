@@ -22,7 +22,10 @@ defmodule Shannon.MixProject do
 
   # Run "mix help deps" to learn about dependencies.
   defp deps do
-    []
+    [
+      {:ex_doc, "~> 0.40.3", only: :dev, runtime: false},
+      {:dialyxir, "~> 1.4", only: [:dev, :test], runtime: false}
+    ]
   end
 
   defp description do
@@ -31,8 +34,7 @@ defmodule Shannon.MixProject do
 
   defp package do
     [
-      files:
-        ~w(lib .formatter.exs mix.ex README* readme* LICENSE* license* CHANGELOG* changelog* src),
+      files: ~w(lib .formatter.exs mix.exs README*),
       licenses: ["MIT"],
       links: %{"GitHub" => "https://github.com/TheEndIsNear/shannon"}
     ]

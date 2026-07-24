@@ -2,6 +2,8 @@ defmodule Shannon.DecodeTest do
   use ExUnit.Case
   alias Shannon.Encode
   alias Shannon.Decode
+  
+  doctest Shannon.Decode
 
   describe "repetition/2" do
     test "sucessfully returns the original value" do

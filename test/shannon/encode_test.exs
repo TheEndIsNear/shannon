@@ -1,6 +1,7 @@
 defmodule Shannon.EncodeTest do
   use ExUnit.Case
   alias Shannon.Encode
+  doctest Shannon.Encode
 
   describe "repetition/2" do
     test "successfully encodes the message" do
